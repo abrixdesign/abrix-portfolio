@@ -1,0 +1,86 @@
+/* =========================================================
+   بيانات الأعمال — كل الشغل بيجي من هنا
+   ---------------------------------------------------------
+   عشان تضيف أو تبدّل عمل:
+   1) حط الصور في: assets/img/works/
+      سمّيها بنفس النمط:  <slug>-01.webp ، <slug>-02.webp ، <slug>-03.webp
+      مثال: zaghloul-01.webp
+   2) ضيف بلوك جديد في قائمة WORKS تحت (انسخ بلوك قديم وعدّله).
+   3) cover = الصورة اللي تظهر في الشبكة، images = كل صور العمل (بتتفتح في المعرض).
+
+   الأقسام (categories): identity / social / motion / print
+   الفلتر بيتولّد لوحده من الأعمال الموجودة، فما بتظهر قسم فاضي.
+   ========================================================= */
+
+const CATEGORIES = [
+  { id: 'identity', label: 'هوية بصرية' },
+  { id: 'social',   label: 'سوشيال ميديا' },
+  { id: 'motion',   label: 'موشن جرافيك' },
+  { id: 'print',    label: 'إعلانات وطباعة' }
+];
+
+const WORKS = [
+
+  {
+    slug: 'zahraa',
+    title: 'Zahraa',
+    categories: ['identity', 'print'],
+    line: 'هوية بصرية لعلامة أزياء محتشمة: شعار مبني على الكوفية، ونظام ألوان هادي، وتطبيقات على اللوحات والأكياس والسوشيال.',
+    cover: 'assets/img/works/zahraa-01.webp',
+    images: [
+      'assets/img/works/zahraa-01.webp',
+      'assets/img/works/zahraa-02.webp',
+      'assets/img/works/zahraa-03.webp'
+    ]
+  },
+
+  {
+    slug: 'bitenow',
+    title: 'BiteNow',
+    categories: ['identity', 'print'],
+    line: 'علامة توصيل طعام كاملة: شعار، نظام ألوان أحمر، ولوحات إعلانية وتغليف وحساب سوشيال بنفس اللغة.',
+    cover: 'assets/img/works/bitenow-01.webp',
+    images: [
+      'assets/img/works/bitenow-01.webp',
+      'assets/img/works/bitenow-02.webp',
+      'assets/img/works/bitenow-03.webp'
+    ]
+  },
+
+  {
+    slug: 'sharetaxi',
+    title: 'ShareTaxi',
+    categories: ['identity'],
+    line: 'شعار وهوية لتطبيق مشاركة رحلات: علامة مبنيّة على إشارة الطريق، بلون أصفر يشتغل على العربية والشاشة.',
+    cover: 'assets/img/works/sharetaxi-01.webp',
+    images: [
+      'assets/img/works/sharetaxi-01.webp',
+      'assets/img/works/sharetaxi-02.webp'
+    ]
+  },
+
+  {
+    slug: 'rena-beauty',
+    title: 'RENA Beauty',
+    categories: ['identity', 'print'],
+    line: 'هوية مستحضرات عناية بالبشرة: لون بنفسجي متدرّج، شعار بزهرة اللافندر، وتطبيقات على المنتجات ولوحات المترو.',
+    cover: 'assets/img/works/rena-beauty-01.webp',
+    images: [
+      'assets/img/works/rena-beauty-01.webp',
+      'assets/img/works/rena-beauty-02.webp'
+    ]
+  },
+
+  {
+    slug: 'pronouns',
+    title: 'PRONOUNS',
+    categories: ['identity', 'social'],
+    line: 'هوية لمنصة بودكاست: نظام ألوان أخضر/برتقالي، وكتالوج هوية، وتصاميم منشورات وريلز للمنصة.',
+    cover: 'assets/img/works/pronouns-01.webp',
+    images: [
+      'assets/img/works/pronouns-01.webp',
+      'assets/img/works/pronouns-02.webp'
+    ]
+  }
+
+];
