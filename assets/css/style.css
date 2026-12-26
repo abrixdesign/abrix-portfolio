@@ -361,6 +361,7 @@ em{font-style:normal;color:var(--yellow)}
 .lb-count{
   position:absolute;inset-block-end:1rem;inset-inline-end:1.2rem;
   font-size:.8rem;color:var(--muted);
+  direction:ltr;unicode-bidi:isolate;
 }
 
 /* ---------- reveal ---------- */
