@@ -88,12 +88,12 @@ const WORKS = [
     title: 'نبض الابتسامة',
     categories: ['social'],
     line: 'حملة سوشيال ميديا لعيادة أسنان: ستة منشورات بنظام بصري واحد — عنوان من سطرين، مشهد واحد لكل فكرة، وشريط سفلي ثابت — تتنقّل بين الألم والإهمال والرعاية بنفس التوقيع.',
-    cover: 'assets/img/works/nabd-alsmile-01.webp',
+    cover: 'assets/img/works/nabd-alsmile-04.webp',
     images: [
+      'assets/img/works/nabd-alsmile-04.webp',
       'assets/img/works/nabd-alsmile-01.webp',
       'assets/img/works/nabd-alsmile-02.webp',
       'assets/img/works/nabd-alsmile-03.webp',
-      'assets/img/works/nabd-alsmile-04.webp',
       'assets/img/works/nabd-alsmile-05.webp',
       'assets/img/works/nabd-alsmile-06.webp'
     ]
