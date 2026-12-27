@@ -99,4 +99,32 @@ const WORKS = [
     ]
   }
 
+  ,
+
+  {
+    slug: 'reema-beauty',
+    title: 'Reema Beauty',
+    categories: ['identity', 'print'],
+    line: 'هوية متجر هدايا إلكتروني: اخترت الاسم والألوان، وأدرت المشروع من جهة المنافسين وقنوات البيع — علامة في الإمارات بتتوسّع في الخليج.',
+    cover: 'assets/img/works/reema-beauty-cover.webp',
+    images: [
+      'assets/img/works/reema-beauty-01.webp',
+      'assets/img/works/reema-beauty-02.webp',
+      'assets/img/works/reema-beauty-03.webp'
+    ]
+  },
+
+  {
+    slug: 'headboss',
+    title: 'Headboss',
+    categories: ['identity', 'print'],
+    line: 'شعار حرفي لشركة تسويق: اخترت الألوان، ونسّقت الخط، ودرست المنافسين وحلّلت السوق — علامة بتشتغل من أيقونة التطبيق لحد جدار المكتب.',
+    cover: 'assets/img/works/headboss-cover.webp',
+    images: [
+      'assets/img/works/headboss-01.webp',
+      'assets/img/works/headboss-02.webp',
+      'assets/img/works/headboss-03.webp'
+    ]
+  }
+
 ];
