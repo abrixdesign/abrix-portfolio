@@ -1,18 +1,39 @@
 /* ============================================================
-   Abrix store — عرض المنتجات + نقطة الطلب
+   Abrix store — عرض المنتجات + أزرار الطلب على واتساب
    المنتجات بتتقري من assets/products.js
    ============================================================ */
 (function () {
   "use strict";
 
+  /* رقم أبريكس التجاري على واتساب — بدون + وبدون صفر */
+  var WHATSAPP_NUMBER = "249110094428";
+
   var products = Array.isArray(window.ABRIX_PRODUCTS) ? window.ABRIX_PRODUCTS : [];
   var grid = document.getElementById("products-grid");
-  var note = document.getElementById("order-note");
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
+  }
+
+  /* ============================================================
+     نص الرسالة الجاهزة اللي بتفتح في واتساب.
+     منتج مجاني: «أريد تحميل <اسم المنتج> مجاناً»
+     منتج مدفوع: «أريد شراء <اسم المنتج> — الاسم: » والعميل بيكتب اسمه بعدها.
+     تقدر تحدد نص مخصص لأي منتج من products.js عن طريق orderMessage.
+     ============================================================ */
+  function orderText(product) {
+    if (!product) return "";
+    if (product.orderMessage) return product.orderMessage;
+    var name = product.name || "";
+    return product.free
+      ? "أريد تحميل " + name + " مجاناً"
+      : "أريد شراء " + name + " — الاسم: ";
+  }
+
+  function orderLink(product) {
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(orderText(product));
   }
 
   function card(product, index) {
@@ -34,7 +55,7 @@
           : "") +
         '<div class="card-foot">' +
           '<span class="price' + (product.free ? " price--free" : "") + '">' + esc(product.price) + "</span>" +
-          '<button class="btn btn--primary" type="button" data-order="' + index + '">اطلب الآن</button>' +
+          '<a class="btn btn--primary" href="' + esc(orderLink(product)) + '" target="_blank" rel="noopener" data-order="' + index + '">اطلب الآن</a>' +
         "</div>" +
       "</div>";
 
@@ -52,47 +73,19 @@
     grid.innerHTML = products.map(card).join("");
   }
 
-  var noteTimer = null;
-  function showNote(text) {
-    if (!note) return;
-    note.textContent = text;
-    note.classList.add("is-on");
-    window.clearTimeout(noteTimer);
-    noteTimer = window.setTimeout(function () {
-      note.classList.remove("is-on");
-    }, 4600);
-  }
-
-  /* ============================================================
-     نقطة الربط الوحيدة للطلب.
-     كل أزرار «اطلب الآن» في الصفحة بتنادي الدالة دي، وخلاص.
-     ORDER_ROUTE = "pending" لحد ما أبوبكر يختار:
-       "form"     → فورم جوه الصفحة، والطلب يوصله على الإيميل
-       "checkout" → دفع حقيقي على الصفحة
-     مفيش أي رابط واتساب ولا mailto في الصفحة.
-     ============================================================ */
-  var ORDER_ROUTE = "pending";
-
-  function submitOrder(product) {
-    if (!product) return;
-
-    if (ORDER_ROUTE === "pending") {
-      showNote("طريقة الطلب لسه بتتجهز. " + product.name + " هيتاح قريب.");
-      return;
+  /* أزرار «اطلب الآن» الثابتة في الصفحة (الهيدر، الهيرو، الشريط السفلي)
+     بتاخد نفس رابط واتساب بتاع المنتج الأول. */
+  function wireStaticButtons() {
+    var first = products[0];
+    var nodes = document.querySelectorAll("[data-order]");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (node.tagName !== "A") continue;
+      var product = products[Number(node.getAttribute("data-order"))] || first;
+      if (product) node.setAttribute("href", orderLink(product));
     }
-
-    // form: ابني حقول الطلب هنا (اسم، وسيلة تواصل، ملاحظات) وابعتهم.
-    // checkout: حوّل على صفحة الدفع الخاصة بالمنتج.
   }
-  window.submitOrder = submitOrder;
-
-  document.addEventListener("click", function (event) {
-    var trigger = event.target.closest("[data-order]");
-    if (!trigger) return;
-    event.preventDefault();
-    var index = Number(trigger.getAttribute("data-order"));
-    submitOrder(products[index] || products[0]);
-  });
 
   render();
+  wireStaticButtons();
 })();
