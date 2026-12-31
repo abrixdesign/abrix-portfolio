@@ -11,6 +11,8 @@
    badge        اختياري، شارة صغيرة على الصورة
    image        مسار الصورة من مجلد assets/
    imageAlt     وصف الصورة للقراءة الشاشية وللسيو
+   download     مسار ملف التحميل المباشر من مجلد assets/ (اختياري؛ لو موجود بيظهر زرار «حمّل مجاناً»)
+   downloadName اسم الملف وقت التحميل (اختياري)
    orderMessage نص رسالة واتساب الجاهزة لزرار «اطلب الآن» (اختياري؛ لو مش موجود بيتولّد من الاسم)
    ============================================================ */
 window.ABRIX_PRODUCTS = [
@@ -28,6 +30,8 @@ window.ABRIX_PRODUCTS = [
     badge: "أول منتج",
     image: "assets/planner-2027-4x5.jpg",
     imageAlt: "صفحة من بلانر أبريكس ٢٠٢٧ توضح تقسيم السنة إلى أربعة أرباع",
+    download: "assets/abrix-planner-2027.pdf",
+    downloadName: "Abrix-Planner-2027.pdf",
     orderMessage: "أريد تحميل بلانر أبريكس ٢٠٢٧ مجاناً"
   }
 ];

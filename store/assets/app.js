@@ -55,7 +55,12 @@
           : "") +
         '<div class="card-foot">' +
           '<span class="price' + (product.free ? " price--free" : "") + '">' + esc(product.price) + "</span>" +
-          '<a class="btn btn--primary" href="' + esc(orderLink(product)) + '" target="_blank" rel="noopener" data-order="' + index + '">اطلب الآن</a>' +
+          '<div class="card-actions">' +
+            (product.download
+              ? '<a class="btn btn--primary" href="' + esc(product.download) + '" download="' + esc(product.downloadName || "") + '">حمّل مجاناً</a>' +
+                '<a class="btn btn--ghost btn--sm" href="' + esc(orderLink(product)) + '" target="_blank" rel="noopener" data-order="' + index + '">اطلب في واتس</a>'
+              : '<a class="btn btn--primary" href="' + esc(orderLink(product)) + '" target="_blank" rel="noopener" data-order="' + index + '">اطلب الآن</a>') +
+          "</div>" +
         "</div>" +
       "</div>";
 
@@ -86,6 +91,22 @@
     }
   }
 
+  /* أزرار التحميل المباشر (زرار الهيرو) بتاخد ملف المنتج المجاني */
+  function wireDownloadButtons() {
+    var nodes = document.querySelectorAll("[data-download]");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (node.tagName !== "A") continue;
+      var product = products[Number(node.getAttribute("data-download"))] || products[0];
+      if (!product || !product.download) continue;
+      node.setAttribute("href", product.download);
+      node.setAttribute("download", product.downloadName || "");
+      node.removeAttribute("target");
+      node.removeAttribute("rel");
+    }
+  }
+
   render();
   wireStaticButtons();
+  wireDownloadButtons();
 })();
