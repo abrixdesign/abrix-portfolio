@@ -202,6 +202,14 @@ em{font-style:normal;color:var(--yellow)}
 
 @keyframes workIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
+/* ---------- sports section (سوشل ميديا رياضة) ---------- */
+.sports{
+  background:linear-gradient(180deg,rgba(14,74,52,.34),rgba(10,32,24,.55) 55%,var(--bg));
+  border-block:1px solid var(--line);
+}
+#sports .work-media{aspect-ratio:3/4;background:#08201A}
+#sports .work-media img{object-fit:cover}
+
 /* ---------- service cards ---------- */
 .cards{display:grid;gap:1rem;grid-template-columns:1fr}
 .card{
@@ -396,3 +404,4 @@ em{font-style:normal;color:var(--yellow)}
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
   .reveal{opacity:1;transform:none}
 }
+
