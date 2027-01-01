@@ -205,6 +205,31 @@ const WORKS = [
       'assets/img/works/sports-06.webp'
     ]
   }
+,
+
+  {
+    slug: 'sports-atletico-barcelona',
+    title: 'Match Day — أتلتيكو × برشلونة',
+    categories: ['sports'],
+    tag: 'ماتش داي',
+    line: 'بوستر دوري أبطال أوروبا: لاعب برشلونة ببدلة سوداء ماسك قناع «لا كاسا دي بابيل» في إيده، على أحمر غامق، وشريط «Crime Scene» أصفر في الخلفية، و«BELLA CIAO» و«Today\'s task» عنوان البوستر.',
+    cover: 'assets/img/works/sports-07.webp',
+    images: [
+      'assets/img/works/sports-07.webp'
+    ]
+  },
+
+  {
+    slug: 'sports-barcelona-atletico',
+    title: 'Match Day — برشلونة × أتلتيكو',
+    categories: ['sports'],
+    tag: 'ماتش داي',
+    line: 'لامين يامال بقميص برشلونة واقف في نفق الكامب نو قبل النزول: سماء ليلية بألعاب نارية، والمدرجات والملعب مضاءين وراه، و«Match day» بخط فضي فوق.',
+    cover: 'assets/img/works/sports-08.webp',
+    images: [
+      'assets/img/works/sports-08.webp'
+    ]
+  }
 
 ];
 
