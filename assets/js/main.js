@@ -6,14 +6,18 @@
   'use strict';
 
   var grid = document.getElementById('works-grid');
+  var sportsGrid = document.getElementById('sports-grid');
   var filters = document.getElementById('filters');
   var catMap = {};
+  var SPORTS = 'sports';
+  function isSports(w) { return (w.categories || []).indexOf(SPORTS) !== -1; }
   CATEGORIES.forEach(function (c) { catMap[c.id] = c.label; });
 
   /* ---------- الفلتر ---------- */
   function usedCategories() {
     var seen = {};
     WORKS.forEach(function (w) {
+      if (isSports(w)) return; /* الرياضة ليها سكشن لوحده */
       (w.categories || []).forEach(function (c) { seen[c] = true; });
     });
     return CATEGORIES.filter(function (c) { return seen[c.id]; });
@@ -45,10 +49,15 @@
 
   /* ---------- كروت الأعمال ---------- */
   function visibleWorks() {
-    if (activeCat === 'all') return WORKS;
-    return WORKS.filter(function (w) {
+    var base = WORKS.filter(function (w) { return !isSports(w); });
+    if (activeCat === 'all') return base;
+    return base.filter(function (w) {
       return (w.categories || []).indexOf(activeCat) !== -1;
     });
+  }
+
+  function sportsWorks() {
+    return WORKS.filter(isSports);
   }
 
   function esc(s) {
@@ -57,36 +66,42 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function render() {
-    if (!grid) return;
-    var list = visibleWorks();
-    grid.innerHTML = list.map(function (w, i) {
-      var label = catMap[(w.categories || [])[0]] || '';
-      return '<article class="work" role="button" tabindex="0" data-slug="' + esc(w.slug) + '" ' +
-        'aria-label="افتح ' + esc(w.title) + '" style="animation-delay:' + (i * 45) + 'ms">' +
-          '<div class="work-media">' +
-            (label ? '<span class="work-tag">' + esc(label) + '</span>' : '') +
-            '<img src="' + esc(w.cover) + '" alt="' + esc(w.title) + ' — ' + esc(label) + '" ' +
-                 'loading="lazy" decoding="async" width="800" height="600">' +
-          '</div>' +
-          '<div class="work-body">' +
-            '<h3>' + esc(w.title) + '</h3>' +
-            '<p>' + esc(w.line) + '</p>' +
-            '<span class="work-more">شوف العمل ←</span>' +
-          '</div>' +
-        '</article>';
-    }).join('');
+  function cardHTML(w, i) {
+    var label = w.tag || catMap[(w.categories || [])[0]] || '';
+    return '<article class="work" role="button" tabindex="0" data-slug="' + esc(w.slug) + '" ' +
+      'aria-label="افتح ' + esc(w.title) + '" style="animation-delay:' + (i * 45) + 'ms">' +
+        '<div class="work-media">' +
+          (label ? '<span class="work-tag">' + esc(label) + '</span>' : '') +
+          '<img src="' + esc(w.cover) + '" alt="' + esc(w.title) + ' — ' + esc(label) + '" ' +
+               'loading="lazy" decoding="async" width="800" height="1000">' +
+        '</div>' +
+        '<div class="work-body">' +
+          '<h3>' + esc(w.title) + '</h3>' +
+          '<p>' + esc(w.line) + '</p>' +
+          '<span class="work-more">شوف العمل ←</span>' +
+        '</div>' +
+      '</article>';
   }
 
-  grid && grid.addEventListener('click', function (e) {
-    var card = e.target.closest('.work');
-    if (card) openLightbox(card.dataset.slug);
-  });
-  grid && grid.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    var card = e.target.closest('.work');
-    if (card) { e.preventDefault(); openLightbox(card.dataset.slug); }
-  });
+  function render() {
+    if (grid) grid.innerHTML = visibleWorks().map(cardHTML).join('');
+    if (sportsGrid) sportsGrid.innerHTML = sportsWorks().map(cardHTML).join('');
+  }
+
+  function bindGrid(el) {
+    if (!el) return;
+    el.addEventListener('click', function (e) {
+      var card = e.target.closest('.work');
+      if (card) openLightbox(card.dataset.slug);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest('.work');
+      if (card) { e.preventDefault(); openLightbox(card.dataset.slug); }
+    });
+  }
+  bindGrid(grid);
+  bindGrid(sportsGrid);
 
   /* ---------- المعرض ---------- */
   var lb = document.getElementById('lightbox');
@@ -200,3 +215,4 @@
     });
   });
 })();
+

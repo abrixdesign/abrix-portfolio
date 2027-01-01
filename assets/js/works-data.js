@@ -8,7 +8,8 @@
    2) ضيف بلوك جديد في قائمة WORKS تحت (انسخ بلوك قديم وعدّله).
    3) cover = الصورة اللي تظهر في الشبكة، images = كل صور العمل (بتتفتح في المعرض).
 
-   الأقسام (categories): identity / social / motion / print
+   الأقسام (categories): identity / social / motion / print / sports
+   sports = قسم «سوشل ميديا رياضة» — بيتعرض في سكشن لوحده (#sports) مش في شبكة الأعمال.
    الفلتر بيتولّد لوحده من الأعمال الموجودة، فما بتظهر قسم فاضي.
    ========================================================= */
 
@@ -16,7 +17,8 @@ const CATEGORIES = [
   { id: 'identity', label: 'هوية بصرية' },
   { id: 'social',   label: 'سوشيال ميديا' },
   { id: 'motion',   label: 'موشن جرافيك' },
-  { id: 'print',    label: 'إعلانات وطباعة' }
+  { id: 'print',    label: 'إعلانات وطباعة' },
+  { id: 'sports',   label: 'سوشل ميديا رياضة' }
 ];
 
 const WORKS = [
@@ -125,6 +127,84 @@ const WORKS = [
       'assets/img/works/headboss-02.webp',
       'assets/img/works/headboss-03.webp'
     ]
+  },
+
+  /* ================= سوشل ميديا رياضة (sports) =================
+     بوسترات ماتش داي — شغل شخصي، توقيع AbuBakr designer.
+     الصور: sports-01 … sports-06
+     ============================================================ */
+
+  {
+    slug: 'sports-atletico-arsenal',
+    title: 'Match Day — أتلتيكو × أرسنال',
+    categories: ['sports'],
+    tag: 'ماتش داي',
+    line: 'بوستر ماتش داي لدوري الأبطال: بورتريتين متقابلين على أحمر، وشريط «Match Day» مكتوب بإيد حرة.',
+    cover: 'assets/img/works/sports-01.webp',
+    images: [
+      'assets/img/works/sports-01.webp'
+    ]
+  },
+
+  {
+    slug: 'sports-psg-arsenal',
+    title: 'Match Day — PSG × أرسنال',
+    categories: ['sports'],
+    tag: 'ماتش داي',
+    line: 'بوستر نهائي دوري الأبطال: تمثال اللاعب فوق، وكرة البطولة في النص، واللاعب راكع على العشب.',
+    cover: 'assets/img/works/sports-02.webp',
+    images: [
+      'assets/img/works/sports-02.webp'
+    ]
+  },
+
+  {
+    slug: 'sports-real-bayern',
+    title: 'Match Day — ريال مدريد × بايرن',
+    categories: ['sports'],
+    tag: 'ماتش داي',
+    line: 'بورتريت مغسول بالأحمر، وشريط «Crime Scene» أصفر قاطع أسفل الصورة.',
+    cover: 'assets/img/works/sports-03.webp',
+    images: [
+      'assets/img/works/sports-03.webp'
+    ]
+  },
+
+  {
+    slug: 'sports-brazil-morocco',
+    title: 'Match Day — البرازيل × المغرب',
+    categories: ['sports'],
+    tag: 'كأس العالم',
+    line: 'كأس العالم ٢٠٢٦: ألوان العلمين في صورة واحدة، وتمثال الحرية في الخلفية.',
+    cover: 'assets/img/works/sports-04.webp',
+    images: [
+      'assets/img/works/sports-04.webp'
+    ]
+  },
+
+  {
+    slug: 'sports-clasico',
+    title: 'الكلاسيكو',
+    categories: ['sports'],
+    tag: 'كلاسيكو',
+    line: 'لامين يامال بقميص برشلونة في المقدمة، وفريق في الخلفية على أرضية الملعب، و«El Clasico» بذهبي.',
+    cover: 'assets/img/works/sports-05.webp',
+    images: [
+      'assets/img/works/sports-05.webp'
+    ]
+  },
+
+  {
+    slug: 'sports-spain',
+    title: 'Match Day — إسبانيا',
+    categories: ['sports'],
+    tag: 'كأس العالم',
+    line: 'بوستر ستوري ٩:١٦ لمباراة إسبانيا: يامال كبير في النص، ونسخته الكاملة على الشمال، وتمثال الحرية في الخلفية.',
+    cover: 'assets/img/works/sports-06.webp',
+    images: [
+      'assets/img/works/sports-06.webp'
+    ]
   }
 
 ];
+
